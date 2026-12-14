@@ -1,12 +1,12 @@
 # GM_IBD_analysis
 
-Bash and R scripts supporting the analyses reported in **Propionate Fermentative Genes of the Gut Microbiome Decrease in Inflammatory Bowel Disease** The repository contains code for gene-centric metagenomic analysis, together with metataxonomic and metabolomic analyses associated with the study.
+Bash and R scripts supporting the analyses reported in **Propionate Fermentative Genes of the Gut Microbiome Decrease in Inflammatory Bowel Disease**. The repository contains code for gene-centric metagenomic analysis, together with metataxonomic and metabolomic analyses associated with the study.
 
 **Associated publication**
 
 Medina-Méndez JM, Fernández-López R, Crespo J, de la Cruz F. Propionate Fermentative Genes of the Gut Microbiome Decrease in Inflammatory Bowel Disease. *Journal of Clinical Medicine*. 2021;10(10):2176. [https://doi.org/10.3390/jcm10102176](https://doi.org/10.3390/jcm10102176)
 
-> This repository contains analysis scripts, not a fully automated end-to-end reproduction of every result in the article. The original input datasets, reference databases and several external helper tools are not included. Some scripts also retain paths and filenames from the original analysis environment; review the configuration notes below before running them.
+> This repository contains analysis scripts, not a fully automated end-to-end reproduction of every result in the article. The original input datasets, reference databases and several external helper tools are not included. Some scripts also retain paths and filenames from the original analysis environment. Please review the configuration notes below before running them.
 
 ## Repository contents
 
@@ -14,7 +14,7 @@ Medina-Méndez JM, Fernández-López R, Crespo J, de la Cruz F. Propionate Ferme
 |---|---|
 | `HGM_MG_sample_analyzer.sh` | Converts a compressed FASTQ sample to FASTA with SeqKit and searches translated reads against a protein-family DIAMOND database (`blastx`). Produces a DIAMOND tabular match file. |
 | `FG_reader.R` | Reads DIAMOND match files, associates them with metagenomic sample metadata, counts gene- and genus-level matches, and normalizes counts by the number of metagenomic reads. |
-| `mg_sample_analyzer.R` | Performs gene-level abundance summaries, group comparisons and visualisation for selected fermentative genes; also contains genus-level comparison/plotting functions. |
+| `mg_sample_analyzer.R` | Performs gene-level abundance summaries, group comparisons and visualisation for selected fermentative genes. It also contains genus-level comparison/plotting functions. |
 | `seq_extractor_mwpi_calc.sh` | Extracts protein sequences from UHGG-style species proteomes using a list of sequence headers obtained upstream (for example, from HMMER), then calculates predicted isoelectric point and molecular weight and creates a plot using IPC. |
 | `metataxonomics_IBD.R` | Processes taxonomic profiles, cleans taxonomy labels, aggregates abundances at genus level and summarises profiles by disease status. |
 | `metabolomics_IBD_v2.R` | Selects lactate, butyrate and propionate measurements from the HMP2 metabolomics table and generates exploratory plots by disease status. |
@@ -59,7 +59,7 @@ install.packages(c("tidyverse", "dunn.test"))
 `seq_extractor_mwpi_calc.sh` currently activates a Conda environment named `py2` and expects:
 
 - Python 2;
-- `faSomeRecords.py` (external helper; it is not included in this repository);
+- `faSomeRecords.py` (external helper, not included in this repo);
 - IPC 1.0 (`ipc-1.0/ipc/ipc.py`), with its Python dependencies, including NumPy, SciPy and Matplotlib.
 
 This is a legacy part of the workflow. The helper script and IPC installation must be obtained and configured separately. The current script assumes particular paths for the Conda installation and IPC files.
@@ -68,13 +68,13 @@ This is a legacy part of the workflow. The helper script and IPC installation mu
 
 The scripts expect data files and reference resources that are not distributed in this repository. Depending on the analysis, these include:
 
-- UHGG protein FASTA files and a HMMER-derived sequence-header list;
-- a curated protein-family DIAMOND database (`.dmnd`);
-- quality-controlled metagenomic FASTQ files;
-- DIAMOND match tables;
-- sample metadata tables (including the metagenomic read-count metadata);
-- taxonomic profile tables;
-- the HMP2 metabolomics table.
+- UHGG protein FASTA files and a HMMER-derived sequence-header list
+- a curated protein-family DIAMOND database (`.dmnd`)
+- quality-controlled metagenomic FASTQ files
+- DIAMOND match tables
+- sample metadata tables (including the metagenomic read-count metadata)
+- taxonomic profile tables
+- the HMP2 metabolomics table
 
 The study used public resources including the [Integrative Human Microbiome Project / IBDMDB](https://ibdmdb.org/) and [UHGG](https://www.ebi.ac.uk/metagenomics/). Use the dataset versions and sample definitions appropriate to the analysis being reproduced; the scripts do not download or validate these inputs automatically.
 
@@ -82,12 +82,12 @@ The study used public resources including the [Integrative Human Microbiome Proj
 
 Several scripts contain hard-coded or analysis-environment-specific paths. Before execution, inspect and update at least the following:
 
-- `FG_reader.R`: the working directory, metadata path and output paths;
-- `metataxonomics_IBD.R`: the working directory and metadata/taxonomic-profile filenames;
-- `metabolomics_IBD_v2.R`: the working directory and metadata/metabolomics filenames;
-- `mg_sample_analyzer.R`: the working directory and the expected per-gene input tables;
-- `HGM_MG_sample_analyzer.sh`: the DIAMOND executable path (`~/diamond/diamond`);
-- `seq_extractor_mwpi_calc.sh`: the Conda initialisation path, environment name, helper-script location and IPC path.
+- `FG_reader.R`: the working directory, metadata path and output paths
+- `metataxonomics_IBD.R`: the working directory and metadata/taxonomic-profile filenames
+- `metabolomics_IBD_v2.R`: the working directory and metadata/metabolomics filenames
+- `mg_sample_analyzer.R`: the working directory and the expected per-gene input tables
+- `HGM_MG_sample_analyzer.sh`: the DIAMOND executable path (`~/diamond/diamond`)
+- `seq_extractor_mwpi_calc.sh`: the Conda initialisation path, environment name, helper-script location and IPC path
 
 Do not assume that the paths shown in the scripts exist on another computer.
 
@@ -146,7 +146,7 @@ The scripts are published as research code associated with the article. Review t
 
 Please cite the associated publication when using or adapting these scripts:
 
-Medina JM, FernÃ¡ndez-LÃ³pez R, Crespo J, de la Cruz F. *Propionate Fermentative Genes of the Gut Microbiome Decrease in Inflammatory Bowel Disease*. Journal of Clinical Medicine. 2021;10(10):2176. [https://doi.org/10.3390/jcm10102176](https://doi.org/10.3390/jcm10102176)
+Medina-Méndez JM, Fernández-López R, Crespo J, de la Cruz F. *Propionate Fermentative Genes of the Gut Microbiome Decrease in Inflammatory Bowel Disease*. Journal of Clinical Medicine. 2021;10(10):2176. [https://doi.org/10.3390/jcm10102176](https://doi.org/10.3390/jcm10102176)
 
 ## License
 
