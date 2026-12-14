@@ -1,10 +1,10 @@
 # GM_IBD_analysis
 
-Bash and R scripts supporting the analyses reported in **â€œPropionate Fermentative Genes of the Gut Microbiome Decrease in Inflammatory Bowel Disease.â€** The repository contains code for gene-centric metagenomic analysis, together with metataxonomic and metabolomic analyses associated with the study.
+Bash and R scripts supporting the analyses reported in **Propionate Fermentative Genes of the Gut Microbiome Decrease in Inflammatory Bowel Disease** The repository contains code for gene-centric metagenomic analysis, together with metataxonomic and metabolomic analyses associated with the study.
 
 **Associated publication**
 
-Medina JM, FernÃ¡ndez-LÃ³pez R, Crespo J, de la Cruz F. Propionate Fermentative Genes of the Gut Microbiome Decrease in Inflammatory Bowel Disease. *Journal of Clinical Medicine*. 2021;10(10):2176. [https://doi.org/10.3390/jcm10102176](https://doi.org/10.3390/jcm10102176)
+Medina-Méndez JM, Fernández-López R, Crespo J, de la Cruz F. Propionate Fermentative Genes of the Gut Microbiome Decrease in Inflammatory Bowel Disease. *Journal of Clinical Medicine*. 2021;10(10):2176. [https://doi.org/10.3390/jcm10102176](https://doi.org/10.3390/jcm10102176)
 
 > This repository contains analysis scripts, not a fully automated end-to-end reproduction of every result in the article. The original input datasets, reference databases and several external helper tools are not included. Some scripts also retain paths and filenames from the original analysis environment; review the configuration notes below before running them.
 
